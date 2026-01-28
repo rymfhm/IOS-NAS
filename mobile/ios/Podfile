@@ -1,0 +1,22 @@
+platform :ios, '15.0'
+
+target 'NASClientApp' do
+  use_frameworks!
+
+  # Uncomment the following line if you're using Lottie for animations
+  # pod 'lottie-ios'
+
+  # Uncomment the following line if you're using Kingfisher for image caching
+  # pod 'Kingfisher'
+
+  # Uncomment the following line if you're implementing SMB connectivity
+  # pod 'AMSMB2'
+
+  # Additional pods can be added here as needed
+end
+
+# For File Provider Extension if implemented
+target 'NASFileProvider' do
+  use_frameworks!
+  # File Provider extensions have specific requirements
+end

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  nas-gateway:
+    build: ../backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NAS_PATH=/mnt/nas
+      - NAS_USERNAME=${NAS_USERNAME:-admin}
+      - NAS_PASSWORD=${NAS_PASSWORD:-password}
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key}
+    volumes:
+      # Mount your actual NAS storage here
+      - /path/to/your/nas/storage:/mnt/nas:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - nas-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - nas-gateway
+    restart: unless-stopped
+    networks:
+      - nas-network
+
+networks:
+  nas-network:
+    driver: bridge
